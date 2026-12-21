@@ -165,6 +165,13 @@ namespace {
             const T* mid=rbegin+(len>>1);
             const TChar* ss=src_begin+(*mid);
             size_t eq_len=(left_eq<=right_eq)?left_eq:right_eq;
+            if ((size_t)(src_end-ss)<eq_len){
+                //the text's last char as a suffix ends the bucket of [c-1,255] in the 2-char range
+                //  table, shorter than the chars min_eq skips: it sorts after str, and comparing
+                //  would read past src_end.
+                rend=mid;
+                continue;
+            }
         #ifdef _SA_SORTBY_STD_SORT
             const int kMaxCmpLength_forLimitRangeDiff=kMaxCmpLength_sort; 
         #else
